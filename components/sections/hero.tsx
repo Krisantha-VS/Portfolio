@@ -254,7 +254,7 @@ export function Hero() {
                 <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 squircle overflow-hidden bg-muted/30">
                   {/* Dark mode image */}
                   <Image
-                    src="/profile.png"
+                    src="/profile-nobg.png"
                     alt="Krisantha Sarma — Full Stack Engineer"
                     fill
                     sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 288px, 320px"
@@ -263,7 +263,7 @@ export function Hero() {
                   />
                   {/* Light mode image */}
                   <Image
-                    src="/profile-old.jpg"
+                    src="/profile.jpg"
                     alt="Krisantha Sarma — Full Stack Engineer"
                     fill
                     sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 288px, 320px"
