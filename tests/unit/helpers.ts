@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(__dirname, "../..");
+const appDir = path.join(root, "app");
+/** app/ plus every route group, e.g. app/(site), app/(legacy). */
+const routeRoots = [appDir, ...fs.readdirSync(appDir).filter((d) => /^\(.+\)$/.test(d)).map((d) => path.join(appDir, d))];
 
 export function isWellFormedUrl(value: string): boolean {
   try {
@@ -18,8 +21,7 @@ export function internalPathExists(p: string): boolean {
   if (clean === "/" || clean === "") return true;
   const rel = clean.replace(/^\//, "");
   if (fs.existsSync(path.join(root, "public", rel))) return true;
-  return (
-    fs.existsSync(path.join(root, "app", rel, "page.tsx")) ||
-    fs.existsSync(path.join(root, "app", rel + ".tsx"))
+  return routeRoots.some(
+    (r) => fs.existsSync(path.join(r, rel, "page.tsx")) || fs.existsSync(path.join(r, rel + ".tsx")),
   );
 }

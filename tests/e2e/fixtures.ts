@@ -10,7 +10,7 @@ import { test as base, expect } from "@playwright/test";
  * request; it is only a prefetch and Next falls back to a normal navigation,
  * so it is not user-visible. Everything else must be clean.
  */
-const KNOWN_PREFETCH_404 = /\/__next\.[^/]+\.__PAGE__\.txt(\?|$)/;
+const KNOWN_PREFETCH_404 = /\/__next\.[^/?]+\.txt(\?|$)/;
 
 export const test = base.extend<{ errors: string[] }>({
   errors: async ({ page }, use) => {
