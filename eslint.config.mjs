@@ -13,6 +13,12 @@ export default defineConfig([
     // for the cleanup PR, so the rule is off rather than disabled per line.
     rules: { "react-hooks/set-state-in-effect": "off" },
   },
+  {
+    // Playwright fixtures take a callback named `use`, which the React hooks
+    // rule mistakes for React's `use()` hook.
+    files: ["tests/e2e/**/*.ts"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
+  },
   globalIgnores([
     ".next/**",
     "out/**",
