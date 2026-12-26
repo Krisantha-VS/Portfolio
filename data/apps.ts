@@ -114,7 +114,7 @@ export const apps: AppData[] = [
       'Bulk approve/cancel operations',
       'AuthSaas C# SDK auth',
     ],
-    demoUrl: '/apps/blazor-demo',
+    // demoUrl intentionally omitted: /apps/blazor-demo is not part of the Next.js build (404).
   },
 ];
 
