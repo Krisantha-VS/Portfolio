@@ -39,3 +39,12 @@ public/backend/config/env.php
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDE / .NET build output
+.vs/
+bin/
+obj/
+
+# tests
+/playwright-report/
+/test-results/
