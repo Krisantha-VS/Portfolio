@@ -1,16 +1,13 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/site-config";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://krisantha-sarma.dev";
-
+  const lastModified = new Date();
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: siteUrl, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/work/order-limits`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/explore`, lastModified, changeFrequency: "monthly", priority: 0.5 },
   ];
 }

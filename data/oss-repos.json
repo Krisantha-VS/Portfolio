@@ -1,0 +1,6 @@
+[
+  { "n": "01", "tag": "This site", "name": "Portfolio", "body": "Next.js static export with tests, CI and scroll-driven motion.", "repo": "Portfolio" },
+  { "n": "02", "tag": ".NET MAUI", "name": "MAUI + Tailwind", "body": "A .NET MAUI starter with Tailwind styling already wired in.", "repo": "MAUI-Template-With-Tailwind" },
+  { "n": "03", "tag": "Blazor · fork", "name": "Blocks Construct", "body": "My fork of a set of building blocks for Blazor apps.", "repo": "blocks-construct-blazor" },
+  { "n": "04", "tag": "PHP", "name": "resImport", "body": "Load JavaScript, CSS and Google Fonts from templates cleanly, in one script tag at the end of the page.", "repo": "resImport" }
+]

@@ -1,114 +1,106 @@
 import { describe, it, expect } from "vitest";
 import {
   personalInfo,
-  experience,
-  projects,
+  links,
+  chapters,
+  paletteLinks,
+  cube,
+  stages,
+  origin,
+  story,
+  repos,
+  githubData,
+  layers,
   services,
-  stats,
-  workProcess,
-  faqs,
-  outcomes,
-  skills,
-  education,
+  trust,
+  checkoutDemo,
 } from "@/data/portfolio";
+import { orderLimitsCase } from "@/data/case-study";
+import { flags, cvPath } from "@/data/site-config";
 import { isWellFormedUrl, internalPathExists } from "./helpers";
+
+const homeSectionIds = ["intro", "numbers", "built", "work", "origin", "story", "infra", "oss", "toolkit", "contact"];
 
 describe("data/portfolio.ts", () => {
   it("personalInfo has contact details and valid social URLs", () => {
-    for (const f of ["name", "title", "email", "phone", "location"] as const) {
-      expect(personalInfo[f], f).toBeTruthy();
-    }
+    for (const f of ["name", "title", "email", "location"] as const) expect(personalInfo[f], f).toBeTruthy();
     expect(personalInfo.email).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
-    expect(isWellFormedUrl(personalInfo.social.github)).toBe(true);
-    expect(isWellFormedUrl(personalInfo.social.linkedin)).toBe(true);
+    for (const u of Object.values(personalInfo.social)) expect(isWellFormedUrl(u), u).toBe(true);
   });
 
-  it("experience entries are complete", () => {
-    expect(experience.length).toBeGreaterThan(0);
-    for (const e of experience) {
-      for (const f of ["title", "company", "period"] as const) expect(e[f], `${e.title}.${f}`).toBeTruthy();
+  it("product links point at the verified live URLs", () => {
+    expect(links.ledgerLite).toBe("https://ledger-lite.royalda.com");
+    expect(links.orderLimits).toBe("https://guard.royalda.com");
+    expect(links.shopifyListing).toBe("https://apps.shopify.com/partners/royalda");
+    expect(links.shopifyListingName).toBe("Royalda: Order Limits & PO Box");
+    expect(internalPathExists(links.caseStudy)).toBe(true);
+  });
+
+  it("chapter and palette anchors target known home sections", () => {
+    for (const c of [...chapters, ...paletteLinks]) {
+      if (c.href.startsWith("#")) expect(homeSectionIds, c.href).toContain(c.href.slice(1));
+      else expect(internalPathExists(c.href), c.href).toBe(true);
     }
+    expect(chapters.map((c) => c.n)).toEqual(chapters.map((_, i) => String(i + 1).padStart(2, "0")));
   });
 
-  it("education entries are complete", () => {
-    expect(education.length).toBeGreaterThan(0);
-    for (const e of education) {
-      for (const f of ["degree", "institution", "period"] as const) expect(e[f], `${e.degree}.${f}`).toBeTruthy();
-    }
+  it("cube has four sides with value and label", () => {
+    expect(cube).toHaveLength(4);
+    for (const c of cube) expect(c.v && c.l).toBeTruthy();
   });
 
-  describe("projects", () => {
-    it("have unique titles and required fields", () => {
-      const titles = projects.map((p) => p.title);
-      expect(new Set(titles).size).toBe(titles.length);
-      for (const p of projects) {
-        expect(p.title).toBeTruthy();
-        expect(p.description, `${p.title}.description`).toBeTruthy();
-        expect(p.period, `${p.title}.period`).toBeTruthy();
-        expect(p.technologies.length, `${p.title}.technologies`).toBeGreaterThan(0);
-        expect(["Enterprise", "Freelance", "Open Source"]).toContain(p.category);
-      }
-    });
-
-    it("have well-formed links (when present)", () => {
-      for (const p of projects) {
-        if (!p.link) continue;
-        const ok = p.link.startsWith("/") ? internalPathExists(p.link) : isWellFormedUrl(p.link);
-        expect(ok, `${p.title} link ${p.link}`).toBe(true);
-      }
-    });
-
-    it("do not link to the unbuilt blazor-demo route", () => {
-      for (const p of projects) expect(p.link ?? "").not.toContain("/apps/blazor-demo");
-    });
-
-    it("confidential projects expose no link", () => {
-      for (const p of projects.filter((x) => x.confidential)) expect(p.link, p.title).toBeUndefined();
-    });
+  it("stages, origin, story and layers are complete", () => {
+    expect(stages).toHaveLength(4);
+    for (const s of stages) expect(s.title && s.body).toBeTruthy();
+    for (const o of origin) expect(o.year).toMatch(/^\d{4}$/);
+    expect(story.at(-1)).toMatchObject({ d: "Dec 2026" });
+    for (const l of layers) expect(l.items.length).toBeGreaterThan(0);
+    expect(services.length).toBeGreaterThan(0);
   });
 
-  it("services have unique titles, content and pricing", () => {
-    const titles = services.map((s) => s.title);
-    expect(new Set(titles).size).toBe(titles.length);
-    for (const s of services) {
-      expect(s.title).toBeTruthy();
-      expect(s.description).toBeTruthy();
-      expect(s.icon).toBeTruthy();
-      expect(s.features.length).toBeGreaterThan(0);
-      expect(s.pricing.hourly).toMatch(/\$\d/);
-    }
+  it("repos link to GitHub and carry build-time push dates", () => {
+    expect(repos.length).toBeGreaterThan(1);
+    for (const r of repos) expect(r.href).toMatch(/^https:\/\/github\.com\/Krisantha-VS(\/|$)/);
+    for (const r of repos.filter((x) => x.repo)) expect(Number.isNaN(Date.parse(r.pushedAt ?? "")), r.repo).toBe(false);
   });
 
-  it("stats have label, value and icon", () => {
-    expect(stats.length).toBeGreaterThan(0);
-    for (const s of stats) {
-      expect(s.label && s.value && s.icon).toBeTruthy();
-    }
+  it("generated GitHub data has an as-of date and a repo count", () => {
+    expect(githubData.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(githubData.publicRepos).toBeGreaterThan(0);
   });
 
-  it("work process steps are numbered consecutively from 1", () => {
-    expect(workProcess.map((w) => w.step)).toEqual(workProcess.map((_, i) => i + 1));
-    for (const w of workProcess) expect(w.title && w.description).toBeTruthy();
+  it("checkout demo defaults are among the offered options", () => {
+    expect(checkoutDemo.cases).toContain(checkoutDemo.initial.caseSize);
+    expect(checkoutDemo.maxes).toContain(checkoutDemo.initial.max);
   });
 
-  it("faqs have unique questions and answers", () => {
-    const qs = faqs.map((f) => f.question);
-    expect(new Set(qs).size).toBe(qs.length);
-    for (const f of faqs) expect(f.answer).toBeTruthy();
+  it("trust content is hidden while the flag is off", () => {
+    expect(flags.showTrust).toBe(false);
+    expect(trust).toBeNull();
+    expect(orderLimitsCase.merchantQuote).toBeNull();
+    expect(orderLimitsCase.decisions.every((d) => d.todo === null)).toBe(true);
   });
 
-  it("outcomes have metric and label", () => {
-    for (const o of outcomes) expect(o.metric && o.label).toBeTruthy();
+  it("CV file referenced by the site exists in public/ when CV buttons are shown", () => {
+    if (flags.showCv) expect(internalPathExists(cvPath)).toBe(true);
+  });
+});
+
+describe("data/case-study.ts", () => {
+  it("keeps the verified claims", () => {
+    const values = orderLimitsCase.results.map((r) => r.v);
+    expect(values).toContain("< 5 ms");
+    expect(values).toContain("First merchant live — Dec 2026");
   });
 
-  it("skills are non-empty string lists", () => {
-    for (const [group, list] of Object.entries(skills)) {
-      expect(Array.isArray(list), group).toBe(true);
-      expect((list as string[]).length, group).toBeGreaterThan(0);
-    }
+  it("architecture nodes are unique and complete", () => {
+    const ids = orderLimitsCase.nodes.map((n) => n.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const n of orderLimitsCase.nodes) expect(n.label && n.title && n.body).toBeTruthy();
   });
 
-  it("CV file referenced by the site exists in public/", () => {
-    expect(internalPathExists("/Krisantha_Sarma_CV.pdf")).toBe(true);
+  it("external links are well formed", () => {
+    for (const r of orderLimitsCase.results) if (r.href) expect(isWellFormedUrl(r.href)).toBe(true);
+    expect(isWellFormedUrl(orderLimitsCase.teaser.href)).toBe(true);
   });
 });

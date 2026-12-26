@@ -1,101 +1,64 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { MeshGradient } from "@/components/mesh-gradient";
+import type { Metadata, Viewport } from "next";
+import { Poppins, JetBrains_Mono } from "next/font/google";
+import { siteUrl } from "@/data/site-config";
+import { personalInfo } from "@/data/portfolio";
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["400", "600", "800"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-poppins",
 });
 
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+const description =
+  "Senior full-stack engineer, 9 years. Enterprise .NET and Blazor by day; by night, three live products of my own, self-hosted: a Shopify app, an AI finance app and an AI-agent YouTube channel.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://krisantha-sarma.dev"),
-  title: "Krisantha Sarma | Full Stack Engineer — C#, .NET 8, Blazor",
-  description:
-    "Full Stack Engineer with 8+ years experience. Specialist in C#, .NET 8, Blazor, and SAP integration. Delivered 15+ mission-critical enterprise applications for global manufacturing. Open to remote work.",
-  keywords: [
-    "Full Stack Engineer",
-    "C#",
-    ".NET 8",
-    "Blazor",
-    "ASP.NET Core",
-    "SAP Integration",
-    "Enterprise Applications",
-    "Blazor Server",
-    "Blazor Hybrid",
-    ".NET MAUI",
-    "SQL Server",
-    "Entity Framework Core",
-    "SignalR",
-    "MudBlazor",
-    "React",
-    "TypeScript",
-    "Remote Developer",
-    "Software Engineer Sri Lanka",
-  ],
-  authors: [{ name: "Krisantha Sarma" }],
-  creator: "Krisantha Sarma",
-  publisher: "Krisantha Sarma",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${personalInfo.name} — Senior full-stack engineer`,
+    template: `%s | ${personalInfo.name}`,
   },
+  description,
+  authors: [{ name: personalInfo.name }],
+  creator: personalInfo.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://krisantha-sarma.dev",
-    siteName: "Krisantha Sarma — Full Stack Engineer",
-    title: "Krisantha Sarma | Full Stack Engineer — C#, .NET 8, Blazor",
-    description:
-      "Full Stack Engineer with 8+ years experience. Specialist in C#, .NET 8, Blazor, and SAP integration. 15+ enterprise applications delivered. Open to remote work.",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Krisantha Sarma - Full Stack Engineer",
-      },
-    ],
+    siteName: personalInfo.name,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Krisantha Sarma | Full Stack Engineer — C#, .NET 8, Blazor",
-    description:
-      "Full Stack Engineer with 8+ years experience. Specialist in C#, .NET 8, Blazor, and SAP integration. 15+ enterprise applications delivered. Open to remote work.",
-    images: ["/og-image.svg"],
-  },
+  twitter: { card: "summary_large_image" },
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' }
-    ],
-    apple: [
-      { url: '/apple-touch-icon.svg', type: 'image/svg+xml' }
-    ],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.svg", type: "image/svg+xml" }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
+  ],
+};
+
+// Applies the saved theme before first paint (no flash). Default: dark.
+const themeScript = `try{var t=localStorage.getItem("portfolio-theme");if(t!=="light"&&t!=="dark")t="dark";var c=document.documentElement.classList;c.remove("light","dark");c.add(t)}catch(e){document.documentElement.classList.add("dark")}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`min-h-screen antialiased ${inter.variable} font-sans`}>
-        <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
-          <MeshGradient />
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`dark ${poppins.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

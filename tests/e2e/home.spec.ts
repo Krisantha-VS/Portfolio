@@ -1,50 +1,125 @@
 import { test, expect } from "./fixtures";
-import { personalInfo } from "../../data/portfolio";
+import { personalInfo, chapters, links } from "../../data/portfolio";
+
+const sections = ["intro", "numbers", "built", "work", "origin", "story", "infra", "oss", "toolkit", "contact"];
+const PLACEHOLDER = /\[[A-Z]{2,}/;
 
 test.describe("home", () => {
-  test("renders hero and key sections", async ({ page }) => {
+  test("renders one h1 and every section", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(personalInfo.name);
-    for (const id of ["home", "about", "services", "experience", "projects", "contact"]) {
-      await expect(page.locator(`section#${id}`)).toBeAttached();
-    }
-    for (const name of [/Get In\s*Touch/, /What I Deliver/, /Work Experience/, /Frequently Asked Questions/]) {
-      await expect(page.getByRole("heading", { level: 2, name }).first()).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Krisantha");
+    for (const id of sections) await expect(page.locator(`section#${id}`)).toBeAttached();
+    await expect(page.locator("section#trust")).toHaveCount(0);
+    for (const name of [/Things I built/, /Enterprise tools/, /From a call centre/, /Small tools/, /Let.s build/]) {
+      await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
     }
   });
 
-  test("nav links scroll to their section", async ({ page }) => {
+  test("every in-page anchor resolves to an element", async ({ page }) => {
     await page.goto("/");
-    const nav = page.locator("header nav");
-    await nav.getByRole("link", { name: "Contact", exact: true }).click();
+    const missing = await page.$$eval('a[href^="#"]', (as) =>
+      as.map((a) => a.getAttribute("href")!).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  test("chapter nav link scrolls to its section", async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.goto("/");
+    const c = chapters[2];
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: `${c.n} ${c.label}` }).click();
+    await expect(page).toHaveURL(new RegExp(`${c.href}$`));
     await expect
-      .poll(() => page.locator("#contact").evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
-      .toBeLessThan(200);
+      .poll(() => page.locator(c.href).evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
+      .toBeLessThan(150);
   });
 
-  test("Live Work link routes to /explore", async ({ page }) => {
+  test("skip link targets main content", async ({ page }) => {
     await page.goto("/");
-    await page.locator("header nav").getByRole("link", { name: /Live Work/ }).click();
-    await expect(page).toHaveURL(/\/explore\/?$/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("real use");
+    await page.keyboard.press("Tab");
+    const skip = page.getByRole("link", { name: "Skip to content" });
+    await expect(skip).toBeFocused();
+    await expect(page.locator("#main")).toBeAttached();
   });
 
-  test("theme toggle persists across reload", async ({ page }) => {
+  test("theme toggle switches the class and persists", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
-    await expect(html).toHaveClass(/dark/); // defaultTheme="dark"
-    await page.getByRole("button", { name: "Toggle theme" }).click();
-    await expect(html).toHaveClass(/light/);
+    await expect(html).toHaveClass(/\bdark\b/);
+    await page.getByRole("button", { name: "Switch to light theme", exact: true }).click();
+    await expect(html).toHaveClass(/\blight\b/);
     expect(await page.evaluate(() => localStorage.getItem("portfolio-theme"))).toBe("light");
     await page.reload();
-    await expect(html).toHaveClass(/light/);
-    await page.getByRole("button", { name: "Toggle theme" }).click();
-    await expect(html).toHaveClass(/dark/);
+    await expect(html).toHaveClass(/\blight\b/);
+    await page.getByRole("button", { name: "Switch to dark theme", exact: true }).click();
+    await expect(html).toHaveClass(/\bdark\b/);
+  });
+
+  test("quick menu opens, closes with Escape and restores focus", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Open quick menu" });
+    const dialog = page.getByRole("dialog", { name: "Quick menu" });
+    await trigger.focus();
+    await trigger.press("Enter");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("link", { name: /Live work/ })).toBeVisible();
+    expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    // Focus trap: tabbing past the last item wraps inside the dialog.
+    for (let i = 0; i < 20; i++) await page.keyboard.press("Tab");
+    expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("Ctrl+K toggles the quick menu", async ({ page }) => {
+    await page.goto("/");
+    const dialog = page.getByRole("dialog", { name: "Quick menu" });
+    await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("checkout demo verdict changes with quantity", async ({ page }) => {
+    await page.goto("/");
+    const verdict = page.getByTestId("verdict");
+    await expect(verdict).toContainText("multiple of 6");
+    await expect(verdict).toHaveAttribute("data-ok", "false");
+    await page.getByRole("button", { name: "One less" }).click();
+    await page.getByRole("button", { name: "One less" }).click();
+    await expect(page.getByTestId("qty")).toHaveText("6");
+    await expect(verdict).toContainText("Checkout allowed: 6 items, 1 case");
+    await expect(verdict).toHaveAttribute("data-ok", "true");
+    await page.getByRole("button", { name: "12", exact: true }).click();
+    await expect(verdict).toContainText("multiple of 12");
+  });
+
+  test("open-source gallery is reachable with buttons", async ({ page }) => {
+    await page.goto("/");
+    const track = page.locator("#oss .track");
+    await track.scrollIntoViewIfNeeded();
+    const before = await track.evaluate((t) => t.scrollLeft);
+    await page.getByRole("button", { name: "Next repository" }).click();
+    await expect.poll(() => track.evaluate((t) => t.scrollLeft)).toBeGreaterThan(before);
+    await page.getByRole("button", { name: "Previous repository" }).click();
+    await expect.poll(() => track.evaluate((t) => t.scrollLeft)).toBeLessThanOrEqual(before + 1);
+    await expect(page.locator("#oss .asof")).toContainText(/GitHub data as of \d{4}-\d{2}-\d{2}/);
+  });
+
+  test("links point at the live products and the case study", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Open LedgerLite ↗" })).toHaveAttribute("href", links.ledgerLite);
+    await expect(page.getByRole("link", { name: "Visit Order Limits ↗" })).toHaveAttribute("href", links.orderLimits);
+    await expect(page.getByRole("link", { name: /Shopify App Store/ })).toHaveAttribute("href", links.shopifyListing);
+    await page.getByRole("link", { name: "Read the case study →" }).click();
+    await expect(page).toHaveURL(/\/work\/order-limits\/?$/);
   });
 
   test("CV link points at a PDF that is served", async ({ page, request }) => {
     await page.goto("/");
-    const href = await page.getByRole("link", { name: /Download CV/ }).getAttribute("href");
+    const href = await page.locator("#intro").getByRole("link", { name: "Download CV" }).getAttribute("href");
     expect(href).toBe("/Krisantha_Sarma_CV.pdf");
     const res = await request.get(href!);
     expect(res.status()).toBe(200);
@@ -52,35 +127,26 @@ test.describe("home", () => {
     expect((await res.body()).subarray(0, 4).toString()).toBe("%PDF");
   });
 
-  test("contact form builds a mailto and does not POST", async ({ page }) => {
-    const posts: string[] = [];
-    page.on("request", (r) => {
-      if (r.method() === "POST") posts.push(r.url());
-    });
-    // The browser silently drops mailto: navigations, so observe the request via CDP.
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send("Page.enable");
-    const requested: string[] = [];
-    cdp.on("Page.frameRequestedNavigation", (e) => requested.push(e.url));
-
+  test("contact links use the real email", async ({ page }) => {
     await page.goto("/");
-    const form = page.locator("form[name=contact]");
-    await form.scrollIntoViewIfNeeded();
-    await form.getByLabel("Full Name").fill("Ada Lovelace");
-    await form.getByLabel("Email Address").fill("ada@example.com");
-    await form.getByLabel("Subject").fill("Hello there");
-    await form.getByLabel("Message").fill("Line one & more");
-    await form.getByRole("button", { name: "Send Message" }).click();
-
-    await expect(page.getByRole("heading", { name: "Email Ready!" })).toBeVisible();
-    await expect.poll(() => requested.find((u) => u.startsWith("mailto:"))).toBeTruthy();
-    const url = new URL(requested.find((u) => u.startsWith("mailto:"))!);
-    expect(decodeURIComponent(url.pathname)).toBe(personalInfo.email);
-    expect(url.searchParams.get("subject")).toBe("Hello there");
-    expect(url.searchParams.get("body")).toBe(
-      "Name: Ada Lovelace\nEmail: ada@example.com\n\nLine one & more",
+    await expect(page.locator("#contact").getByRole("link", { name: personalInfo.email })).toHaveAttribute(
+      "href",
+      `mailto:${personalInfo.email}`,
     );
-    expect(posts).toEqual([]);
+  });
+
+  test("Person JSON-LD and speculation rules are present", async ({ page }) => {
+    await page.goto("/");
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(ld["@type"]).toBe("Person");
+    expect(ld.name).toBe(personalInfo.name);
+    const rules = JSON.parse((await page.locator('script[type="speculationrules"]').textContent())!);
+    expect(rules.prefetch[0].where.href_matches).toBe("/work/*");
+  });
+
+  test("no placeholder text is visible", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.locator("body").innerText()).not.toMatch(PLACEHOLDER);
   });
 
   test("unknown route shows the not-found page", async ({ page }) => {
