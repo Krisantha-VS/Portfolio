@@ -599,7 +599,6 @@ export const projects: Project[] = [
     ],
     impact: "Full enterprise WASM app mirroring VarioSystems intranet patterns — C# running entirely in the browser",
     category: "Open Source",
-    link: "https://royalda.com/apps/blazor-demo",
     period: "2025–Present",
   },
   {

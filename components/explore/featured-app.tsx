@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink, BookOpen, ArrowRight } from "lucide-react";
 import { type AppData, statusConfig } from "@/data/apps";
