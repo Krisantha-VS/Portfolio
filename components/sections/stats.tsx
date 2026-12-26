@@ -1,12 +1,13 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import CountUp from "react-countup";
 import { stats } from "@/data/portfolio";
 import { Calendar, CheckCircle2, Users, GitCommit, Users2, TrendingUp } from "lucide-react";
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   Calendar,
   CheckCircle2,
   Users,

@@ -79,7 +79,7 @@ export function Hero() {
               variants={itemVariants}
               className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 text-foreground/90 flex items-center justify-center lg:justify-start gap-2"
             >
-              <span className="text-primary hidden sm:inline">I'm a</span>
+              <span className="text-primary hidden sm:inline">I&apos;m a</span>
               <TypeAnimation
                 sequence={[
                   "Full Stack Engineer",

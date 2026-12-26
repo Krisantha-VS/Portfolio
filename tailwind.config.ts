@@ -100,6 +100,7 @@ const config: Config = {
       },
     },
   },
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- tailwindcss-animate ships no types; CJS plugin
   plugins: [require("tailwindcss-animate")],
 };
 
