@@ -19,6 +19,13 @@ export default defineConfig([
     files: ["tests/e2e/**/*.ts"],
     rules: { "react-hooks/rules-of-hooks": "off" },
   },
+  {
+    // The redesigned pages navigate with plain <a> on purpose: full document
+    // navigations are what trigger cross-document View Transitions and the
+    // Speculation Rules prefetch. next/link would turn them into client routing.
+    files: ["app/(site)/**/*.tsx", "app/not-found.tsx"],
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
   globalIgnores([
     ".next/**",
     "out/**",
