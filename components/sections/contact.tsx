@@ -15,34 +15,17 @@ export function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-
-  const encode = (data: Record<string, string>) =>
-    Object.keys(data)
-      .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key]))
-      .join("&");
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Static hosting has no form backend: build a mailto: link from the fields
+  // and hand it to the user's mail client.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    try {
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode({ "form-name": "contact", ...formData }),
-      });
-      setSubmitted(true);
-    } catch {
-      // Fallback: open mail client
-      const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-        formData.subject
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-      )}`;
-      window.open(mailtoLink);
-    } finally {
-      setSubmitting(false);
-    }
+    const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    )}`;
+    window.location.href = mailtoLink;
+    setSubmitted(true);
   };
 
   const handleChange = (
@@ -184,9 +167,9 @@ export function Contact() {
                     <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center">
                       <CheckCircle2 className="w-8 h-8 text-green-500" />
                     </div>
-                    <h3 className="text-xl font-bold">Message Sent!</h3>
+                    <h3 className="text-xl font-bold">Email Ready!</h3>
                     <p className="text-muted-foreground max-w-xs">
-                      Thanks for reaching out. I&apos;ll get back to you within one business day.
+                      Your email app should have opened with the message pre-filled. Just hit send and I&apos;ll reply within one business day.
                     </p>
                     <Button
                       variant="outline"
@@ -201,13 +184,9 @@ export function Contact() {
                 ) : (
                   <form
                     name="contact"
-                    method="POST"
-                    data-netlify="true"
                     onSubmit={handleSubmit}
                     className="space-y-6"
                   >
-                    {/* Required hidden input for Netlify Forms */}
-                    <input type="hidden" name="form-name" value="contact" />
 
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium mb-2">
@@ -278,10 +257,9 @@ export function Contact() {
                       variant="gradient"
                       size="lg"
                       className="w-full"
-                      disabled={submitting}
                     >
                       <Send className="mr-2 h-4 w-4" />
-                      {submitting ? "Sending…" : "Send Message"}
+                      Send Message
                     </Button>
                   </form>
                 )}
