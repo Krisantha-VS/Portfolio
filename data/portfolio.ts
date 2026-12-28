@@ -22,6 +22,7 @@ export const links = {
   shopifyListing: "https://apps.shopify.com/partners/royalda",
   shopifyListingName: "Royalda: Order Limits & PO Box",
   ledgerLite: "https://ledger-lite.royalda.com",
+  jobKiri: "https://jobs.royalda.com",
   toolbeltYoutube: "https://www.youtube.com/@toolbeltmoney",
   toolbeltSite: "https://toolbeltmoney.royalda.com",
   caseStudy: "/work/order-limits",
@@ -55,8 +56,8 @@ export const paletteLinks = [
 export const hero = {
   badge: "Senior full-stack engineer · 9 yrs",
   lead: "Enterprise .NET and Blazor by day. By night, products of my own, live and self-hosted.",
-  liveCount: "3 live products",
-  liveText: "a Shopify app, an AI finance app and an AI-agent YouTube channel",
+  liveCount: "4 live products",
+  liveText: "a Shopify app, an AI finance app, an AI-agent YouTube channel and a job board",
   availability: "Open to remote work · Sri Lanka, UTC+5:30",
   deploy: [
     { t: "→ build image", ok: "ok" },
@@ -66,7 +67,7 @@ export const hero = {
 
 export const cube = [
   { n: "01", v: "9", l: "Years shipping software", tone: "accent" },
-  { n: "02", v: "3", l: "Live products of my own", tone: "plain" },
+  { n: "02", v: "4", l: "Live products of my own", tone: "plain" },
   { n: "03", v: "15+", l: "Enterprise apps shipped", tone: "plain" },
   { n: "04", v: "500+", l: "Concurrent users served", tone: "tint" },
 ] as const;
@@ -74,7 +75,7 @@ export const cube = [
 export const orderLimits = {
   kicker: "Shopify app",
   name: "Order Limits by Royalda",
-  body: "Order rules, case multiples and spend limits, enforced right at checkout with Shopify Functions. Runs as WebAssembly at the edge in under 5 ms, with a four-layer fail-open so a rule can never break a sale.",
+  body: "Order rules, case multiples, spend limits and PO box blocking, enforced right at checkout with Shopify Functions. Listed on the Shopify App Store as Royalda: Order Limits & PO Box. Runs as WebAssembly at the edge in under 5 ms, with a four-layer fail-open so a rule can never break a sale.",
   tags: ["React", "React Router 7", "Shopify Functions", "WebAssembly", "Prisma", "Postgres"],
   badge: "<5 ms at the edge",
   rules: [
@@ -110,7 +111,7 @@ export const ledgerLite = {
 export const toolbelt = {
   kicker: "AI agents · YouTube",
   name: "Toolbelt Money",
-  body: "A data-video channel about the real money in the trades, run by a line of AI agents. They research, write, fact-check, render and upload, with spending limits, tripwires and alerts built in.",
+  body: "A data-video channel about the real money in the trades, run by a line of AI agents. They research, write, fact-check, render and upload, with spending limits, tripwires and alerts built in. 30+ videos published since November 2026.",
   tags: ["Python", "Claude agents", "Remotion (React)", "Docker"],
   pipeline: [
     { n: "01", t: "Scout", d: "Finds topics with real data behind them" },
@@ -121,6 +122,19 @@ export const toolbelt = {
     { n: "06", t: "Upload", d: "Schedules and publishes" },
   ],
   video: { title: "The real numbers behind the trades", sub: "every number sourced · @toolbeltmoney" },
+};
+
+export const jobKiri = {
+  kicker: "Job search · Python",
+  name: "JobKiri",
+  body: "Open roles pulled straight from company career pages and checked every day. Filter by location, remote, type and pay; every job links to the original posting. The public board runs on the same engine as my private career agent, which scores roles and never applies for anything without my approval.",
+  tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Playwright"],
+  search: "remote · full-stack · USD",
+  rows: [
+    { t: "Senior .NET Engineer", m: "Remote · Full-time", s: "career page" },
+    { t: "Full-stack Developer (React)", m: "Remote · Contract", s: "career page" },
+    { t: "Blazor Developer", m: "Hybrid · Full-time", s: "career page" },
+  ],
 };
 
 export const stages = [
@@ -147,7 +161,7 @@ export const story = [
 ];
 
 export const infra = {
-  apps: ["Order Limits", "LedgerLite", "Toolbelt Money", "Portfolio", "Postgres", "Single sign-on"],
+  apps: ["Order Limits", "LedgerLite", "Toolbelt Money", "JobKiri", "Portfolio", "Postgres", "Single sign-on"],
   cards: [
     { k: "identity", t: "Single sign-on", d: "One login in front of every admin tool" },
     { k: "data", t: "PostgreSQL", d: "Shared database server with per-app users" },
@@ -197,7 +211,15 @@ export const services = [
   { icon: ">_", t: "Hosting and DevOps", d: "Docker, CI, single sign-on, monitoring and backups on servers I run." },
 ];
 
-/** Trust section: hidden (null) until the owner supplies real quotes and certificates. */
+/** Education and training: real, from the CV, always shown. */
+export const education = [
+  { i: "B.Sc", t: "B.Sc (Hons) Computing", s: "Buckinghamshire New University · final year", primary: true },
+  { i: "L5", t: "International Higher Diploma, Level 5 Computing", s: "Buckinghamshire New University · 2025" },
+  { i: "L3", t: "Level 3 Diploma in Information Technology", s: "ESOFT Metro Campus · 2024" },
+  { i: "ISO", t: "5S, Lean Manufacturing, ISO standards, Health & Safety", s: "Workplace training · VarioSystems" },
+];
+
+/** Client quotes: hidden (null) until the owner supplies real ones. */
 export const trust = gated({
   quotes: [1, 2, 3].map(() => ({
     q: "[CLIENT QUOTE: two or three sentences about working with you]",
@@ -205,11 +227,6 @@ export const trust = gated({
     r: "[ROLE, COMPANY]",
     i: "?",
   })),
-  certs: [
-    { i: "B.Sc", t: "B.Sc (Hons) Computing", s: "[UNIVERSITY] · in progress", primary: true },
-    { i: "CERT", t: "[CERTIFICATION]", s: "[ISSUER · YEAR]" },
-    { i: "CERT", t: "[CERTIFICATION]", s: "[ISSUER · YEAR]" },
-  ],
 });
 
 export const contact = {

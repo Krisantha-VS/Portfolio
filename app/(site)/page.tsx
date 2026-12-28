@@ -11,6 +11,7 @@ import {
   checkoutDemo,
   ledgerLite,
   toolbelt,
+  jobKiri,
   stages,
   marquee,
   origin,
@@ -21,6 +22,7 @@ import {
   layers,
   services,
   trust,
+  education,
   contact,
 } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/site/theme-toggle";
@@ -32,7 +34,7 @@ import { JsonLd, SpeculationRules } from "@/components/site/head-extras";
 
 const title = `${personalInfo.name} — Senior full-stack engineer`;
 const description =
-  "Enterprise .NET and Blazor by day; by night, three live products of my own, self-hosted: Order Limits (Shopify), LedgerLite (AI finance) and Toolbelt Money (AI-agent YouTube).";
+  "Enterprise .NET and Blazor by day; by night, four live products of my own, self-hosted: Order Limits (Shopify), LedgerLite (AI finance), Toolbelt Money (AI-agent YouTube) and JobKiri (job board).";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -247,7 +249,7 @@ export default function Home() {
               <br />
               <span className="muted">Live. Click around.</span>
             </h2>
-            <p className="sec-lead">Three products of my own, live today and running on my own server. Every link below opens the real thing.</p>
+            <p className="sec-lead">Four products of my own, live today and running on my own server. Every link below opens the real thing.</p>
 
             <div className="products">
               {/* Order Limits */}
@@ -431,6 +433,56 @@ export default function Home() {
                     </a>
                     <a className="btn btn-line" href={links.toolbeltSite}>
                       Website ↗
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              {/* JobKiri */}
+              <article className="product" aria-labelledby="jk-h">
+                <div className="product-vis tilt">
+                  <div aria-hidden="true" className="blk pv2" style={{ right: -40, top: -40, width: "40%", height: "55%" }} />
+                  <div className="win hov" aria-hidden="true">
+                    <div className="win-bar">
+                      <i />
+                      <i />
+                      <i />
+                      <span className="win-url">jobs.royalda.com</span>
+                    </div>
+                    <div style={{ padding: 24 }}>
+                      <p className="mono" style={{ margin: "0 0 16px", fontSize: 13, color: "var(--tx3)" }}>
+                        {jobKiri.search}
+                      </p>
+                      {jobKiri.rows.map((r, i) => (
+                        <div key={r.t} className="seq" style={{ animationDelay: `${i}s`, padding: "12px 0", borderTop: "1px solid var(--line)" }}>
+                          <span style={{ display: "block", fontWeight: 600 }}>{r.t}</span>
+                          <span className="mono" style={{ display: "block", marginTop: 4, fontSize: 12, color: "var(--tx3)" }}>
+                            {r.m} · {r.s} ↗
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="product-copy rv">
+                  <p aria-hidden="true" className="outline-num pv1">
+                    04
+                  </p>
+                  <p className="kick" style={{ marginTop: 20 }}>
+                    {jobKiri.kicker}
+                  </p>
+                  <h3 id="jk-h">{jobKiri.name}</h3>
+                  <p className="body">{jobKiri.body}</p>
+                  <div className="tags">
+                    {jobKiri.tags.map((t) => (
+                      <span key={t} className="tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="cta-row" style={{ marginTop: 0, gap: 12 }}>
+                    <a className="btn btn-ac" href={links.jobKiri}>
+                      Browse jobs ↗
                     </a>
                   </div>
                 </div>
@@ -639,21 +691,29 @@ export default function Home() {
                   </figure>
                 ))}
               </div>
-              <div className="certs rv">
-                {trust.certs.map((c, i) => (
-                  <div key={i} className="cert">
-                    <span className={`sv-icon${"primary" in c ? " primary" : ""}`} style={{ width: 40, height: 40 }}>
-                      {c.i}
-                    </span>
-                    <span>
-                      <span style={{ display: "block", fontWeight: 600, fontSize: 15 }}>{c.t}</span>
-                      <span style={{ display: "block", fontSize: 13, color: "var(--tx3)" }}>{c.s}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
             </section>
           )}
+
+          {/* Education (real, always shown) */}
+          <section id="education" className="sec" style={{ paddingBottom: 40 }} aria-labelledby="edu-h">
+            <p className="kick">Education</p>
+            <h2 id="edu-h" className="h2-md rv" style={{ marginBottom: 48 }}>
+              Still <span className="ac">learning.</span>
+            </h2>
+            <div className="certs rv">
+              {education.map((c) => (
+                <div key={c.t} className="cert">
+                  <span className={`sv-icon${"primary" in c && c.primary ? " primary" : ""}`} style={{ width: 40, height: 40 }}>
+                    {c.i}
+                  </span>
+                  <span>
+                    <span style={{ display: "block", fontWeight: 600, fontSize: 15 }}>{c.t}</span>
+                    <span style={{ display: "block", fontSize: 13, color: "var(--tx3)" }}>{c.s}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* 08 Contact */}
           <section id="contact" className="contact" aria-labelledby="contact-h">
