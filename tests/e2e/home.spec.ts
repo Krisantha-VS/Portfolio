@@ -112,6 +112,7 @@ test.describe("home", () => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Open LedgerLite ↗" })).toHaveAttribute("href", links.ledgerLite);
     await expect(page.getByRole("link", { name: "Visit Order Limits ↗" })).toHaveAttribute("href", links.orderLimits);
+    await expect(page.getByRole("link", { name: "Browse jobs ↗" })).toHaveAttribute("href", links.jobKiri);
     await expect(page.getByRole("link", { name: /Shopify App Store/ })).toHaveAttribute("href", links.shopifyListing);
     await page.getByRole("link", { name: "Read the case study →" }).click();
     await expect(page).toHaveURL(/\/work\/order-limits\/?$/);

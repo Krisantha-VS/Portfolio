@@ -14,6 +14,9 @@ import {
   services,
   trust,
   checkoutDemo,
+  hero,
+  jobKiri,
+  education,
 } from "@/data/portfolio";
 import { orderLimitsCase } from "@/data/case-study";
 import { flags, cvPath } from "@/data/site-config";
@@ -102,5 +105,22 @@ describe("data/case-study.ts", () => {
   it("external links are well formed", () => {
     for (const r of orderLimitsCase.results) if (r.href) expect(isWellFormedUrl(r.href)).toBe(true);
     expect(isWellFormedUrl(orderLimitsCase.teaser.href)).toBe(true);
+  });
+});
+
+describe("T-127 content", () => {
+  it("live product count agrees between hero and numbers", () => {
+    const n = cube.find((c) => c.l === "Live products of my own")?.v;
+    expect(hero.liveCount.startsWith(`${n} `)).toBe(true);
+  });
+
+  it("JobKiri links to the public board", () => {
+    expect(links.jobKiri).toBe("https://jobs.royalda.com");
+    expect(jobKiri.rows.length).toBeGreaterThan(0);
+  });
+
+  it("education is real content, shown without the trust flag", () => {
+    expect(education.length).toBeGreaterThan(0);
+    expect(education.some((e) => e.t.includes("B.Sc"))).toBe(true);
   });
 });
