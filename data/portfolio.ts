@@ -75,6 +75,13 @@ export const cube = [
 ] as const;
 
 export const orderLimits = {
+  shot: {
+    slug: "order-limits",
+    name: "Order Limits",
+    url: "guard.royalda.com",
+    desktopAlt: "Order Limits website: order rules and quantity limits enforced at checkout, with a box to connect a Shopify store",
+    phoneAlt: "Order Limits website on a phone",
+  },
   kicker: "Shopify app",
   name: "Order Limits by Royalda",
   body: "Order rules, case multiples, spend limits and PO box blocking, enforced right at checkout with Shopify Functions. Listed on the Shopify App Store as Royalda: Order Limits & PO Box. Runs as WebAssembly at the edge in under 5 ms, with a four-layer fail-open so a rule can never break a sale.",
@@ -95,6 +102,13 @@ export const checkoutDemo = {
 };
 
 export const ledgerLite = {
+  shot: {
+    slug: "ledgerlite",
+    name: "LedgerLite",
+    url: "ledger-lite.royalda.com",
+    desktopAlt: "LedgerLite home page with a sample statement sorted into categories",
+    phoneAlt: "LedgerLite on a phone: works with every bank, no sync and no credentials",
+  },
   kicker: "Personal finance · AI",
   name: "LedgerLite",
   body: "Built with Next.js and React. Upload any bank statement as PDF, CSV or Excel. AI sorts every transaction into a category, then you chat with your finances and get answers from your real numbers. No bank logins, no country limits.",
@@ -111,6 +125,13 @@ export const ledgerLite = {
 };
 
 export const toolbelt = {
+  shot: {
+    slug: "toolbelt",
+    name: "Toolbelt Money",
+    url: "Toolbelt Money · latest videos",
+    desktopAlt: "Six Toolbelt Money video thumbnails with their titles, about what trades businesses earn",
+    phoneAlt: "Three Toolbelt Money video thumbnails with their titles, stacked for a phone",
+  },
   kicker: "AI agents · YouTube",
   name: "Toolbelt Money",
   body: "A data-video channel about the real money in the trades, run by a line of AI agents. They research, write, fact-check, render and upload, with spending limits, tripwires and alerts built in. 30+ videos published since November 2026.",
@@ -127,6 +148,13 @@ export const toolbelt = {
 };
 
 export const jobKiri = {
+  shot: {
+    slug: "jobkiri",
+    name: "JobKiri",
+    url: "jobs.royalda.com",
+    desktopAlt: "JobKiri job board with search, country filters and listings checked the same day",
+    phoneAlt: "JobKiri job listings on a phone",
+  },
   kicker: "Job search · Python",
   name: "JobKiri",
   body: "Open roles pulled straight from company career pages and checked every day. Filter by location, remote, type and pay; every job links to the original posting. The public board runs on the same engine as my private career agent, which scores roles and never applies for anything without my approval.",
@@ -140,6 +168,13 @@ export const jobKiri = {
 };
 
 export const apGuard = {
+  shot: {
+    slug: "ap-guard",
+    name: "AP Guard",
+    url: "apguard-app.royalda.com",
+    desktopAlt: "AP Guard demo: suppliers over, near and within their credit limits, using sample data",
+    phoneAlt: "AP Guard limit summary on a phone, using sample data",
+  },
   kicker: "Xero add-on · free beta",
   name: "AP Guard",
   body: "Supplier credit limits for Xero. It reads bills and purchase orders without changing them, shows how much credit is left with each supplier, and emails an alert when a limit is passed. Free beta since December 2026, with a demo on sample data. Independent of Xero and not affiliated with it.",
