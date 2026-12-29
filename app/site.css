@@ -513,21 +513,6 @@ dd {
     stroke-dashoffset: -28;
   }
 }
-.seq {
-  animation: seq 6s ease-in-out infinite;
-}
-@keyframes seq {
-  0%,
-  14% {
-    border-color: var(--ac);
-    box-shadow: 0 0 32px var(--glow);
-  }
-  22%,
-  100% {
-    border-color: var(--line);
-    box-shadow: none;
-  }
-}
 .blink {
   animation: blink 2s ease-in-out infinite;
 }
@@ -580,7 +565,6 @@ dd {
   }
 }
 [data-off] .flow,
-[data-off] .seq,
 [data-off] .blink,
 [data-off] .mq,
 [data-off] .float,
@@ -1263,92 +1247,196 @@ dd {
   text-overflow: ellipsis;
   min-width: 0;
 }
-.ol-body {
-  display: flex;
-  min-height: 380px;
+/* Project showcase: browser window with an overlapping phone */
+.shot {
+  position: relative;
+  padding-bottom: 7%;
 }
-.ol-side {
-  width: 130px;
-  flex: 0 0 auto;
-  padding: 20px 16px;
-  border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.shot .win {
+  width: 90%;
 }
-.ol-side span {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--line);
+.shot img {
+  width: 100%;
+  height: auto;
 }
-.ol-main {
-  flex: 1;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
+.shot .win > img {
+  aspect-ratio: 1440 / 900;
 }
-.rule {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 6px;
-  background: var(--s2);
-  border: 1px solid var(--line);
-  font-size: 14px;
-}
-.toggle {
-  display: inline-flex;
-  flex: 0 0 40px;
-  height: 22px;
-  border-radius: 11px;
-  background: var(--line2);
-  padding: 3px;
-  justify-content: flex-start;
-}
-.toggle.on {
-  background: var(--ac);
-  justify-content: flex-end;
-}
-.toggle span {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--tx);
-}
-.blocked {
-  margin-top: 8px;
-  padding: 14px 16px;
-  border-radius: 6px;
-  border: 1px solid var(--ac);
-  background: var(--tintB);
-  font-size: 14px;
-  color: var(--act);
-}
-.edge-badge {
+.phone {
   position: absolute;
-  right: -16px;
-  bottom: -36px;
-  padding: 14px 18px;
-  border-radius: 6px;
+  right: 0;
+  bottom: 0;
+  width: 24%;
+  padding: 14px 5px 5px;
+  border-radius: 26px;
+  border: 1px solid var(--line3);
+  background: #050505;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 28%;
+  height: 4px;
+  border-radius: 2px;
+  background: #3a3a3a;
+  transform: translateX(-50%);
+}
+.phone img {
+  aspect-ratio: 585 / 1266;
+  border-radius: 20px;
+}
+.shot .win:hover,
+.phone:hover {
+  border-color: var(--ac);
+}
+/* The whole frame is the button; the chip in its corner says it can be enlarged. */
+.zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+.zoom:focus-visible {
+  outline-offset: -3px;
+  outline-width: 3px;
+  border-radius: inherit;
+}
+.zoom svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 4px;
   background: var(--ac);
-  color: var(--onac);
-  font-weight: 800;
-  box-shadow: 0 20px 40px var(--shadow);
+  color: #0a0a0a;
+  opacity: 0;
+}
+.zoom:hover svg,
+.zoom:focus-visible svg {
+  opacity: 1;
+}
+@media (hover: none) {
+  .zoom svg {
+    opacity: 0.92;
+  }
+}
+
+/* Enlarged screenshot */
+.lb-lock {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.lb {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--s1);
+  color: var(--tx);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+.lb::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+/* 56px header + 26px of margin and border; 1.6 is the desktop shot's ratio. */
+.lb-desktop {
+  width: min(1440px, calc((100dvh - 82px) * 1.6));
+}
+.lb-phone {
+  width: min(440px, calc((100dvh - 82px) * 0.75));
+}
+.lb-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 26px);
+}
+.lb-head {
+  display: flex;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.lb-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--tx2);
+}
+.lb-close {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line3);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+}
+.lb-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lb-scroll:focus-visible {
+  outline-offset: -2px;
+}
+.lb-scroll img {
+  width: 100%;
+  height: auto;
 }
 @media (max-width: 699px) {
   .products {
     gap: 120px;
     margin-top: 72px;
   }
-  .ol-side {
-    display: none;
+  .shot .win {
+    width: 92%;
   }
-  .edge-badge {
-    right: 8px;
+  .shot .win-bar {
+    padding: 8px 10px;
+  }
+  .shot .win-url {
+    font-size: 11px;
+  }
+  .phone {
+    width: 28%;
+    padding: 10px 3px 3px;
+    border-radius: 16px;
+  }
+  .phone::before {
+    top: 3px;
+    height: 3px;
+  }
+  .phone img {
+    border-radius: 12px;
+  }
+  .zoom {
+    padding: 5px;
+  }
+  .zoom svg {
+    width: 11px;
+    height: 11px;
+    padding: 5px;
+  }
+  .lb-desktop,
+  .lb-phone {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+  }
+  /* Keep a desktop shot readable on a narrow screen: show it large and let the reader pan. */
+  .lb-desktop .lb-scroll img {
+    width: 1100px;
+    max-width: none;
   }
   .blk {
     display: none;
@@ -1450,145 +1538,6 @@ dd {
   .demo {
     margin-top: -60px;
     padding: 24px;
-  }
-}
-
-/* LedgerLite mock */
-.ll-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--line);
-}
-.ll-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.ll-file {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 6px;
-  border: 1px dashed var(--line3);
-  font-size: 14px;
-}
-.ll-pdf {
-  display: inline-flex;
-  flex: 0 0 40px;
-  height: 40px;
-  border-radius: 6px;
-  background: var(--s3);
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--act);
-}
-.ll-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 6px;
-  background: var(--s2);
-  font-size: 13px;
-}
-.ll-cat {
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--line);
-  font-size: 11px;
-  color: var(--tx2);
-}
-.ll-amt {
-  font-family: var(--mono);
-}
-.ll-amt.in {
-  color: var(--ok);
-}
-.ll-amt.out {
-  color: var(--bad);
-}
-.bubble {
-  max-width: 85%;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 13px;
-}
-.bubble.q {
-  align-self: flex-end;
-  max-width: 80%;
-  background: var(--line);
-}
-.bubble.a {
-  align-self: flex-start;
-  background: var(--ac);
-  color: var(--onac);
-  font-weight: 600;
-}
-
-/* Toolbelt pipeline */
-.pipe-card {
-  position: relative;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--s1);
-  padding: 32px;
-  box-shadow: 0 40px 100px var(--shadow);
-}
-.pipe {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 14px;
-}
-.pipe-step {
-  padding: 18px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--s2);
-  color: var(--tx2);
-}
-.pipe-step p {
-  margin: 0;
-}
-.pipe-step .t {
-  margin: 8px 0 4px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--tx);
-}
-.pipe-step .d {
-  font-size: 13px;
-  line-height: 1.5;
-}
-.vid {
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px;
-  border-radius: 6px;
-  background: var(--s2);
-  font-size: 14px;
-}
-.vid-thumb {
-  display: inline-flex;
-  flex: 0 0 96px;
-  height: 54px;
-  border-radius: 4px;
-  background: var(--ac);
-  align-items: center;
-  justify-content: center;
-  color: var(--onac);
-}
-@media (max-width: 699px) {
-  .pipe-card {
-    padding: 20px;
   }
 }
 

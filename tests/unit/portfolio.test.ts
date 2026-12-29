@@ -19,6 +19,9 @@ import {
   apGuard,
   infra,
   education,
+  orderLimits,
+  ledgerLite,
+  toolbelt,
 } from "@/data/portfolio";
 import { orderLimitsCase } from "@/data/case-study";
 import { flags, cvPath } from "@/data/site-config";
@@ -88,6 +91,18 @@ describe("data/portfolio.ts", () => {
 
   it("CV file referenced by the site exists in public/ when CV buttons are shown", () => {
     if (flags.showCv) expect(internalPathExists(cvPath)).toBe(true);
+  });
+});
+
+describe("project screenshots", () => {
+  it("every showcase has frame and full-size images for desktop and phone", () => {
+    for (const { shot } of [orderLimits, ledgerLite, toolbelt, jobKiri, apGuard]) {
+      expect(shot.name && shot.url && shot.desktopAlt && shot.phoneAlt, shot.slug).toBeTruthy();
+      for (const file of ["desktop", "desktop-full", "phone", "phone-full"]) {
+        const path = `/img/projects/${shot.slug}-${file}.webp`;
+        expect(internalPathExists(path), path).toBe(true);
+      }
+    }
   });
 });
 

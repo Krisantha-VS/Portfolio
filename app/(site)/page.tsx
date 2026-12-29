@@ -29,6 +29,7 @@ import {
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { CommandPalette } from "@/components/site/command-palette";
 import { CheckoutDemo } from "@/components/site/checkout-demo";
+import { Shot } from "@/components/site/shot";
 import { OssGallery } from "@/components/site/oss-gallery";
 import { Effects } from "@/components/site/effects";
 import { JsonLd, SpeculationRules } from "@/components/site/head-extras";
@@ -257,35 +258,7 @@ export default function Home() {
               <article className="product" aria-labelledby="ol-h">
                 <div className="product-vis tilt">
                   <div aria-hidden="true" className="blk pv2" style={{ left: -40, top: -40, width: "45%", height: "60%" }} />
-                  <div className="win hov vt-order-limits" aria-hidden="true">
-                    <div className="win-bar">
-                      <i />
-                      <i />
-                      <i />
-                      <span className="win-url">Shopify admin · Order Limits</span>
-                    </div>
-                    <div className="ol-body">
-                      <div className="ol-side">
-                        <span style={{ width: "80%" }} />
-                        <span style={{ width: "60%", background: "var(--ac)" }} />
-                        <span style={{ width: "70%" }} />
-                        <span style={{ width: "50%" }} />
-                      </div>
-                      <div className="ol-main">
-                        <p style={{ margin: "0 0 6px", fontSize: 18, fontWeight: 600 }}>Order rules</p>
-                        {orderLimits.rules.map((r) => (
-                          <div key={r.label} className="rule">
-                            <span>{r.label}</span>
-                            <span className={`toggle${r.on ? " on" : ""}`}>
-                              <span />
-                            </span>
-                          </div>
-                        ))}
-                        <div className="blocked">{orderLimits.blocked}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="edge-badge pv1">{orderLimits.badge}</div>
+                  <Shot {...orderLimits.shot} winClass="vt-order-limits" />
                 </div>
                 <div className="product-copy rv">
                   <p aria-hidden="true" className="outline-num pv1">
@@ -351,32 +324,7 @@ export default function Home() {
                 </div>
                 <div className="product-vis tilt">
                   <div aria-hidden="true" className="blk pv2" style={{ right: -40, bottom: -40, width: "40%", height: "55%" }} />
-                  <div className="win hov" aria-hidden="true">
-                    <div className="ll-head">
-                      <span style={{ fontWeight: 600 }}>LedgerLite</span>
-                      <span className="mono" style={{ fontSize: 13, color: "var(--tx3)" }}>
-                        sample data
-                      </span>
-                    </div>
-                    <div className="ll-body">
-                      <div className="ll-file">
-                        <span className="ll-pdf">PDF</span>
-                        <span>
-                          <span style={{ display: "block", fontWeight: 600 }}>{ledgerLite.file}</span>
-                          <span style={{ display: "block", marginTop: 3, fontSize: 12, color: "var(--ok)" }}>{ledgerLite.sorted}</span>
-                        </span>
-                      </div>
-                      {ledgerLite.entries.map((e) => (
-                        <div key={e.t} className="ll-row">
-                          <span>{e.t}</span>
-                          <span className="ll-cat">{e.cat}</span>
-                          <span className={`ll-amt ${e.dir}`}>{e.a}</span>
-                        </div>
-                      ))}
-                      <div className="bubble q">{ledgerLite.question}</div>
-                      <div className="bubble a">{ledgerLite.answer}</div>
-                    </div>
-                  </div>
+                  <Shot {...ledgerLite.shot} />
                 </div>
               </article>
 
@@ -384,33 +332,7 @@ export default function Home() {
               <article className="product" aria-labelledby="tb-h">
                 <div className="product-vis tilt">
                   <div aria-hidden="true" className="blk pv2" style={{ left: -40, bottom: -40, width: "35%", height: "50%" }} />
-                  <div className="pipe-card hov" aria-hidden="true">
-                    <p className="mono" style={{ margin: "0 0 20px", fontSize: 13, color: "var(--tx3)" }}>
-                      pipeline · one video, start to finish
-                    </p>
-                    <div className="pipe">
-                      {toolbelt.pipeline.map((p, i) => (
-                        <div key={p.n} className="pipe-step seq" style={{ animationDelay: `${i}s` }}>
-                          <p className="kick">{p.n}</p>
-                          <p className="t">{p.t}</p>
-                          <p className="d">{p.d}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="vid">
-                      <span className="vid-thumb">
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </span>
-                      <span>
-                        <span style={{ display: "block", fontWeight: 600 }}>{toolbelt.video.title}</span>
-                        <span className="mono" style={{ display: "block", marginTop: 4, fontSize: 13, color: "var(--tx3)" }}>
-                          {toolbelt.video.sub}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
+                  <Shot {...toolbelt.shot} />
                 </div>
                 <div className="product-copy rv">
                   <p aria-hidden="true" className="outline-num pv1">
@@ -443,27 +365,7 @@ export default function Home() {
               <article className="product" aria-labelledby="jk-h">
                 <div className="product-vis tilt">
                   <div aria-hidden="true" className="blk pv2" style={{ right: -40, top: -40, width: "40%", height: "55%" }} />
-                  <div className="win hov" aria-hidden="true">
-                    <div className="win-bar">
-                      <i />
-                      <i />
-                      <i />
-                      <span className="win-url">jobs.royalda.com</span>
-                    </div>
-                    <div style={{ padding: 24 }}>
-                      <p className="mono" style={{ margin: "0 0 16px", fontSize: 13, color: "var(--tx3)" }}>
-                        {jobKiri.search}
-                      </p>
-                      {jobKiri.rows.map((r, i) => (
-                        <div key={r.t} className="seq" style={{ animationDelay: `${i}s`, padding: "12px 0", borderTop: "1px solid var(--line)" }}>
-                          <span style={{ display: "block", fontWeight: 600 }}>{r.t}</span>
-                          <span className="mono" style={{ display: "block", marginTop: 4, fontSize: 12, color: "var(--tx3)" }}>
-                            {r.m} · {r.s} ↗
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <Shot {...jobKiri.shot} />
                 </div>
                 <div className="product-copy rv">
                   <p aria-hidden="true" className="outline-num pv1">
@@ -518,27 +420,7 @@ export default function Home() {
                 </div>
                 <div className="product-vis tilt">
                   <div aria-hidden="true" className="blk pv2" style={{ left: -40, bottom: -40, width: "40%", height: "55%" }} />
-                  <div className="win hov" aria-hidden="true">
-                    <div className="win-bar">
-                      <i />
-                      <i />
-                      <i />
-                      <span className="win-url">apguard-app.royalda.com</span>
-                    </div>
-                    <div className="ll-body">
-                      <p className="mono" style={{ margin: 0, fontSize: 13, color: "var(--tx3)" }}>
-                        {apGuard.heading} · sample data
-                      </p>
-                      {apGuard.rows.map((r) => (
-                        <div key={r.t} className="ll-row">
-                          <span>{r.t}</span>
-                          <span className="ll-cat">{r.m}</span>
-                          <span className={`ll-amt ${r.dir}`}>{r.left}</span>
-                        </div>
-                      ))}
-                      <div className="bubble a">{apGuard.alert}</div>
-                    </div>
-                  </div>
+                  <Shot {...apGuard.shot} />
                 </div>
               </article>
             </div>
