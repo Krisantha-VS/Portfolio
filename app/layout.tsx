@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 });
 
 const description =
-  "Senior full-stack engineer, 9 years. Enterprise .NET and Blazor by day; by night, three live products of my own, self-hosted: a Shopify app, an AI finance app and an AI-agent YouTube channel.";
+  "Senior full-stack engineer, 9 years. Enterprise .NET and Blazor by day; by night, five live products of my own, self-hosted: a Shopify app, an AI finance app, an AI-agent YouTube channel, a job board and a supplier credit tool for Xero.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

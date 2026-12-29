@@ -12,6 +12,7 @@ import {
   ledgerLite,
   toolbelt,
   jobKiri,
+  apGuard,
   stages,
   marquee,
   origin,
@@ -34,7 +35,7 @@ import { JsonLd, SpeculationRules } from "@/components/site/head-extras";
 
 const title = `${personalInfo.name} — Senior full-stack engineer`;
 const description =
-  "Enterprise .NET and Blazor by day; by night, four live products of my own, self-hosted: Order Limits (Shopify), LedgerLite (AI finance), Toolbelt Money (AI-agent YouTube) and JobKiri (job board).";
+  "Enterprise .NET and Blazor by day; by night, five live products of my own, self-hosted: Order Limits (Shopify), LedgerLite (AI finance), Toolbelt Money (AI-agent YouTube), JobKiri (job board) and AP Guard (supplier credit limits for Xero).";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -249,7 +250,7 @@ export default function Home() {
               <br />
               <span className="muted">Live. Click around.</span>
             </h2>
-            <p className="sec-lead">Four products of my own, live today and running on my own server. Every link below opens the real thing.</p>
+            <p className="sec-lead">Five products of my own, live today and running on my own server. Every link below opens the real thing.</p>
 
             <div className="products">
               {/* Order Limits */}
@@ -484,6 +485,59 @@ export default function Home() {
                     <a className="btn btn-ac" href={links.jobKiri}>
                       Browse jobs ↗
                     </a>
+                  </div>
+                </div>
+              </article>
+
+              {/* AP Guard */}
+              <article className="product rev" aria-labelledby="ag-h">
+                <div className="product-copy rv">
+                  <p aria-hidden="true" className="outline-num pv1">
+                    05
+                  </p>
+                  <p className="kick" style={{ marginTop: 20 }}>
+                    {apGuard.kicker}
+                  </p>
+                  <h3 id="ag-h">{apGuard.name}</h3>
+                  <p className="body">{apGuard.body}</p>
+                  <div className="tags">
+                    {apGuard.tags.map((t) => (
+                      <span key={t} className="tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="cta-row" style={{ marginTop: 0, gap: 12 }}>
+                    <a className="btn btn-ac" href={links.apGuard}>
+                      Visit AP Guard ↗
+                    </a>
+                    <a className="btn btn-line" href={links.apGuardDemo}>
+                      Try the demo ↗
+                    </a>
+                  </div>
+                </div>
+                <div className="product-vis tilt">
+                  <div aria-hidden="true" className="blk pv2" style={{ left: -40, bottom: -40, width: "40%", height: "55%" }} />
+                  <div className="win hov" aria-hidden="true">
+                    <div className="win-bar">
+                      <i />
+                      <i />
+                      <i />
+                      <span className="win-url">apguard-app.royalda.com</span>
+                    </div>
+                    <div className="ll-body">
+                      <p className="mono" style={{ margin: 0, fontSize: 13, color: "var(--tx3)" }}>
+                        {apGuard.heading} · sample data
+                      </p>
+                      {apGuard.rows.map((r) => (
+                        <div key={r.t} className="ll-row">
+                          <span>{r.t}</span>
+                          <span className="ll-cat">{r.m}</span>
+                          <span className={`ll-amt ${r.dir}`}>{r.left}</span>
+                        </div>
+                      ))}
+                      <div className="bubble a">{apGuard.alert}</div>
+                    </div>
                   </div>
                 </div>
               </article>

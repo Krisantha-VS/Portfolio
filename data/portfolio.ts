@@ -23,6 +23,8 @@ export const links = {
   shopifyListingName: "Royalda: Order Limits & PO Box",
   ledgerLite: "https://ledger-lite.royalda.com",
   jobKiri: "https://jobs.royalda.com",
+  apGuard: "https://apguard.royalda.com",
+  apGuardDemo: "https://apguard-app.royalda.com/demo",
   toolbeltYoutube: "https://www.youtube.com/@toolbeltmoney",
   toolbeltSite: "https://toolbeltmoney.royalda.com",
   caseStudy: "/work/order-limits",
@@ -56,8 +58,8 @@ export const paletteLinks = [
 export const hero = {
   badge: "Senior full-stack engineer · 9 yrs",
   lead: "Enterprise .NET and Blazor by day. By night, products of my own, live and self-hosted.",
-  liveCount: "4 live products",
-  liveText: "a Shopify app, an AI finance app, an AI-agent YouTube channel and a job board",
+  liveCount: "5 live products",
+  liveText: "a Shopify app, an AI finance app, an AI-agent YouTube channel, a job board and a supplier credit tool for Xero",
   availability: "Open to remote work · Sri Lanka, UTC+5:30",
   deploy: [
     { t: "→ build image", ok: "ok" },
@@ -67,7 +69,7 @@ export const hero = {
 
 export const cube = [
   { n: "01", v: "9", l: "Years shipping software", tone: "accent" },
-  { n: "02", v: "4", l: "Live products of my own", tone: "plain" },
+  { n: "02", v: "5", l: "Live products of my own", tone: "plain" },
   { n: "03", v: "15+", l: "Enterprise apps shipped", tone: "plain" },
   { n: "04", v: "500+", l: "Concurrent users served", tone: "tint" },
 ] as const;
@@ -137,6 +139,20 @@ export const jobKiri = {
   ],
 };
 
+export const apGuard = {
+  kicker: "Xero add-on · free beta",
+  name: "AP Guard",
+  body: "Supplier credit limits for Xero. It reads bills and purchase orders without changing them, shows how much credit is left with each supplier, and emails an alert when a limit is passed. Free beta since December 2026, with a demo on sample data. Independent of Xero and not affiliated with it.",
+  tags: ["Python", "PostgreSQL", "OAuth 2.0", "Webhooks", "Docker"],
+  heading: "credit left per supplier",
+  rows: [
+    { t: "Harbour Steel Supply", m: "limit $15,000", left: "$1,500 over", dir: "out" },
+    { t: "Northside Timber", m: "limit $10,000", left: "$3,200 left", dir: "in" },
+    { t: "Coastal Electrical", m: "limit $8,000", left: "$5,450 left", dir: "in" },
+  ],
+  alert: "Email alert: Harbour Steel Supply is $1,500 over its $15,000 limit.",
+};
+
 export const stages = [
   { n: "01 · Discover", title: "Sit with the people who use it", body: "Shop-floor, logistics and office teams. Map the paper forms, spreadsheets and email chains a new tool has to replace." },
   { n: "02 · Build", title: "One shared component library", body: "Every app built on one set of Blazor components, so each new one starts smaller and looks like the rest.", stat: "45%", statLabel: "less code per app" },
@@ -161,7 +177,7 @@ export const story = [
 ];
 
 export const infra = {
-  apps: ["Order Limits", "LedgerLite", "Toolbelt Money", "JobKiri", "Portfolio", "Postgres", "Single sign-on"],
+  apps: ["Order Limits", "LedgerLite", "Toolbelt Money", "JobKiri", "AP Guard", "Portfolio", "Postgres", "Single sign-on"],
   cards: [
     { k: "identity", t: "Single sign-on", d: "One login in front of every admin tool" },
     { k: "data", t: "PostgreSQL", d: "Shared database server with per-app users" },

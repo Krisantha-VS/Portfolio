@@ -16,6 +16,8 @@ import {
   checkoutDemo,
   hero,
   jobKiri,
+  apGuard,
+  infra,
   education,
 } from "@/data/portfolio";
 import { orderLimitsCase } from "@/data/case-study";
@@ -111,12 +113,22 @@ describe("data/case-study.ts", () => {
 describe("T-127 content", () => {
   it("live product count agrees between hero and numbers", () => {
     const n = cube.find((c) => c.l === "Live products of my own")?.v;
+    expect(n).toBe("5");
     expect(hero.liveCount.startsWith(`${n} `)).toBe(true);
   });
 
   it("JobKiri links to the public board", () => {
     expect(links.jobKiri).toBe("https://jobs.royalda.com");
     expect(jobKiri.rows.length).toBeGreaterThan(0);
+  });
+
+  it("AP Guard links to the site and demo and is labelled a free beta", () => {
+    expect(links.apGuard).toBe("https://apguard.royalda.com");
+    expect(links.apGuardDemo).toBe("https://apguard-app.royalda.com/demo");
+    expect(apGuard.kicker).toContain("free beta");
+    expect(apGuard.body).toContain("not affiliated");
+    expect(apGuard.rows.length).toBeGreaterThan(0);
+    expect(infra.apps).toContain(apGuard.name);
   });
 
   it("education is real content, shown without the trust flag", () => {
