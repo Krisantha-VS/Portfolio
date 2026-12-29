@@ -7,7 +7,7 @@ type Item = { label: string; href: string; key: string };
 
 const bootAll = [
   { t: "booting krisantha.sh", ok: "" },
-  { t: "loading live projects ......", ok: "3 found" },
+  { t: "loading live projects ......", ok: "5 found" },
   { t: "checking servers ...........", ok: "online" },
   { t: "rendering portfolio ........", ok: "ready" },
 ];
